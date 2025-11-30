@@ -1,0 +1,19 @@
+CREATE DATABASE blogdb;
+USE blogdb;
+
+CREATE TABLE autores (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  imagen VARCHAR(255)
+);
+
+CREATE TABLE posts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(150) NOT NULL,
+  descripcion TEXT,
+  fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
+  categoria VARCHAR(50),
+  autor_id INT,
+  FOREIGN KEY (autor_id) REFERENCES autores(id)
+);
